@@ -69,8 +69,9 @@ class Store:
                     print(f"Product {item_name} is low on stock - current stock:{stock}")
                     return
 
-                order = Order(item_name, quantity)
+                order = Order(item_name, quantity, product.price)
                 self.orders.append(order)
+                user.add_order(order)
                 product.reduce_stock(quantity)
                 return
 
@@ -125,9 +126,91 @@ class Customer:
         self.name = name
         self.orders = []
 
+    def add_order(self, order):
+        self.orders.append(order)
+
+    def display_orders(self):
+        if not self.orders:
+            print("No orders found.")
+            return
+
+        for order in self.orders:
+            print(f"{order.item_name} | Quantity: {order.quantity} | Price: ${order.price}")
+
 # ---------------------------------------------------------------
 
 class Order:
-    def __init__(self, item_name, quantity):
+    def __init__(self, item_name, quantity, price):
         self.item_name = item_name
         self.quantity = quantity
+        self.price = price
+
+# ---------------------------------------------------------------
+def main():
+    store = Store()
+
+    while True:
+        print("\n===== Store Menu =====")
+        print("1. Add User")
+        print("2. Remove User")
+        print("3. Add Product")
+        print("4. Remove Product")
+        print("5. Add Order")
+        print("6. Show Customer Orders")
+        print("0. Exit")
+
+        choice = input("Choose an option: ")
+
+        if choice == "1":
+            name = input("Customer name: ")
+            customer = Customer(name)
+            store.add_user(customer)
+
+        elif choice == "2":
+            name = input("Customer name: ")
+            customer = Customer(name)
+            store.remove_user(customer)
+
+        elif choice == "3":
+            item_name = input("Product name: ")
+            quantity = int(input("Quantity: "))
+            price = float(input("Price: "))
+
+            product = Product(item_name, quantity, price)
+            store.add_product(product, quantity)
+
+        elif choice == "4":
+            item_name = input("Product name: ")
+            product = Product(item_name, 0, 0)
+            store.remove_product(product)
+
+
+        elif choice == "5":
+
+            customer = input("Customer name: ")
+
+            item_name = input("Product name: ")
+
+            quantity = int(input("Quantity: "))
+
+            store.add_order(customer, item_name, quantity)
+
+        elif choice == "6":
+            customer_name = input("Customer name: ")
+            customer = store.get_user(customer_name)
+
+            if customer is None:
+                print("Customer not found.")
+            else:
+                customer.display_orders()
+
+        elif choice == "0":
+            print("Goodbye!")
+            break
+
+        else:
+            print("Invalid option. Try again.")
+
+
+if __name__ == "__main__":
+    main()

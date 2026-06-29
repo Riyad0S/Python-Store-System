@@ -1,0 +1,99 @@
+# Store Management System
+
+A simple Store Management System built in Python using Object-Oriented Programming (OOP).
+
+This project was created to practice my Python fundamentals, class design, and object-oriented programming.
+
+---
+
+## Features
+
+- Add and remove customers
+- Add and remove products
+- Place customer orders
+- Track product stock
+- Store customer order history
+- Interactive command line menu
+
+---
+
+## Project Structure
+
+### Store
+Represents a store that manages:
+- Customers
+- Products
+- Orders
+
+### Customer
+Represents a customer and stores their order history.
+
+### Product
+Represents a product with:
+- Name
+- Stock
+- Price
+
+### Order
+Represents an order containing:
+- Product name
+- Quantity
+- Product price
+
+---
+
+## Concepts Practiced
+
+- Classes and Objects
+- Constructors (`__init__`)
+- Instance Methods
+- Encapsulation
+- Lists of Objects
+- Object Relationships
+- Input Validation
+- Command-Line Interface
+- Basic Inventory Management
+
+---
+
+## Example Menu
+
+```
+===== Store Menu =====
+
+1. Add User
+2. Remove User
+3. Add Product
+4. Remove Product
+5. Add Order
+6. Show Customer Orders
+0. Exit
+```
+
+---
+
+## Technologies Used
+
+- Python 3
+
+No external libraries were used.
+
+---
+
+## Future Improvements
+
+Possible future enhancements include:
+
+- Order IDs
+- Product categories
+- Customer emails
+- Sales reports
+- Persistent storage (SQLite)
+- Graphical User Interface (GUI)
+- Unit tests
+
+---
+
+## Author
+
+Created as part of my journey toward Artificial Intelligence and Machine Learning.
